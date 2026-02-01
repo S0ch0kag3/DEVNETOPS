@@ -1,0 +1,22 @@
+---                           # This defines a .yaml or .yml
+  - name:   sampleplaybook    # This is the name of the playbook
+    hosts:                    # all or localhost that playbook will run aganist
+    become:                   # Run as a different user
+    become_user:              # This is done if you want to run play as root if its beingi commited by a regular user.
+
+    tasks:                    # Tasks declaration is started
+    - name: Install apache     # name of tasks
+      yum:                    # run what task module
+      name: httpd             # what package 
+      state: present          # What to do?
+
+    - name: 2nd Task          # This task starts the package after downloading it
+      service: 
+      name: httpd
+      state: started
+
+
+NOTE: To help with indentation we can create a .vimrc file in the home directory with the following :
+
+vim ~/.vimrc
+autocmd FileType yaml setlocal ts=2 sts=2 sw=2 expandtab

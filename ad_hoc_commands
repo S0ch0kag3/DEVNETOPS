@@ -1,0 +1,33 @@
+
+Ad hoc commands are used to validate work
+
+Ad hoc commands validate working configuration using Ad Hoc Commands
+
+============================================================
+
+ansible all -i inventory.ini -m ping
+# ping all host in the inventory files
+
+ansible all -i inventory.ini --ssh-extra-args="-o stricthostkeychecing=no" --ask-pass -m ping
+#check host with a host key check and requesting a password prompt
+
+ansible all -i inventory --ask-pass -m shell -a 'echo "sup people" > /greetings'
+# check host while also creating a file in shell prompt called greetings
+
+ansible all -i inventory --ask-pass -u admin --become 'systemctl is-enabled sshd' -m comand -a 'systemctl is enabled sshd'
+#ansible check host request password, become admin user run a command "systmectl enabled"
+
+editing vim
+==========
+vim .vimrc .
+
+set number
+
+autocmd FileType yaml setlocal autoindent tabstop=2 expandtab
+
+or 
+
+autocmd FileType taml setlocal ai ts=2 et sw =2
+
+
+

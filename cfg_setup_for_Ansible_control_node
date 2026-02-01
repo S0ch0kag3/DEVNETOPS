@@ -1,0 +1,74 @@
+Ansible config commands
+====================
+
+#check the ansible default directory
+============================
+cd /etc/ansible/ansible.cfg
+
+ansible --version will show where the default ansible configuration will be stored
+
+ansible-config init --disabled -t all > ansible_template.cfg #you can name the file whatever you like
+
+
+#create a config file
+================
+touch ~/.ansible.cfg
+#keeping the config file local and not requiring root access to the ansible.cfg file
+
+vim ansible.cfg
+
+#creating a defaults
+===============
+[defaults]
+
+inventory= ./inventory.ini
+remote_user=admin   
+ask_pass=true  #Password required
+host_key_checking=false
+forks=2
+
+[privilege_escalation]
+become=True/false
+#If we want playbooks to use privilege escalation after login
+
+become_user=root
+
+become_ask_pass=true
+#ask sudo password
+
+become_method=sudo
+
+NOTE: Ansible reuqers strict restiction to the ansible config file, this file can not be assesible to everyone on rwxr-xr-x or 755 should acceptable.
+
+Test config
+=========
+ansible-inventory --list --yaml inventory.ini
+
+#test inventory list that was created
+
+ansible [FQDN] -m ping
+
+USEFUL MODULE
+=================
+inventory = /etc/ansible/hosts
+#Comma sepereated list of Ansibel inventory sources
+
+become_ask_pass
+#prompt ansible to escalate
+ 
+become_user=
+#become specific user by default in asible
+
+ask_pass
+#This prompts for a login password. If using SSH keys for authentication, this key isnt needed
+
+remote_user
+#Normally the user currently executing Ansible is used to determine what user to use when connecting over SSH
+
+host_key_checking=True
+#This controls looks at host keys and verifiies that keys arnet compromised by a MITM or On-Path attacks. When setting to false the host key is allowed
+
+forks=
+#works in chunks of 5 
+
+NOTE: Since we will have SELINUX enable on remote host we will need to have libselinux-python on them before using any templates.

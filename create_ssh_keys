@@ -1,0 +1,21 @@
+#Create a host file
+
+cd /etc/ansible/
+vim hosts
+
+[Server]
+10.253.1.18
+
+#check for host
+
+ansible-inventory --list
+
+#Generate SSh keys on the control noee and copy over to clients for password less
+
+ssh-keygen
+
+*Leave everything default and hit Enter*
+
+ssh-copy-id 10.253.1.18 [dest ip of host]
+
+ansible all -m ping 

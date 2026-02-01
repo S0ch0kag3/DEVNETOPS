@@ -1,0 +1,38 @@
+all remote clients are considedered inventory in Ansible
+Ansible keeps its inventory information in host file located: /etc/ansible/hosts The hosts file is created during Ansible installtion
+
+One Client lists in each line:
+
+app1.example.com
+app2.example.com
+web1.example.com
+205.198.210.35
+206.168.20.13
+
+Headers to group clients
+[Appservers}
+app1.example.com
+app2.example.com
+
+[webserver]
+web1.example.com
+206.198.20.13
+  
+[dbservers]
+205.198.210.35
+
+NO need to define AllServer because Ansible has a default for all
+  
+[AllServer]
+app1.example.com
+app2.example.com
+web1.example.com
+205.198.210.35
+206.168.20.13
+
+IP Range
+205.168.20.1[11:14]
+
+NOTE: we can also specify different location of the file 
+ansible-playbook -i /home/USER/ansible/hosts
+  
