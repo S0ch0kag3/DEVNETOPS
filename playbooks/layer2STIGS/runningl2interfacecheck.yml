@@ -1,0 +1,44 @@
+---
+- name: Parse Cisco output for shutdown interfaces
+  hosts: cisco_devices
+  gather_facts: no
+  connection: network_cli
+
+  tasks:
+    - name: Get interface status from Cisco device
+      ios_command:
+        commands:
+          - show running-config | section interface
+      register: interface_output
+
+    - name: Convert raw output to structured list
+      set_fact:
+        interfaces_list: "{{ interface_output.stdout[0].split('\n') }}"
+
+    - name: Filter shutdown interfaces
+      set_fact:
+        shutdown_interfaces: >-
+          {{
+            interfaces_list
+            | select('match', '^interface ')
+            | map('regex_replace', '^interface ', '')
+            | select('in', (
+                interfaces_list
+                | select('search', 'shutdown')
+                | list | join(' ')
+              ))
+            | list
+          }}
+
+    - name: Display shutdown interfaces using Jinja2
+      debug:
+        msg: |
+          {% if shutdown_interfaces %}
+          The following interfaces are shutdown:
+          {% for intf in shutdown_interfaces %}
+            - {{ intf }}
+          {% endfor %}
+          {% else %}
+          No shutdown interfaces found.
+          {% endif %}
+

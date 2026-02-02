@@ -1,0 +1,23 @@
+---
+- name: Layer 2 Switch STIG Compliance Check
+  hosts: switches
+  gather_facts: no
+
+  tasks:
+    - name: Gather running configuration
+      ios_command:
+        commands:
+          - show running-config
+      register: running_config
+
+    - name: Define STIG baseline checks
+      set_fact:
+        stig_checks:
+          - id: "NET-SW-L2-000001"
+            description: "Disable unused switch ports"
+            pattern: "shutdown"
+          - id: "NET-SW-L2-000002"
+            description: "Enable port security"
+            pattern: "switchport port-security"
+          - id: "NET-SW-L2-000003"
+
